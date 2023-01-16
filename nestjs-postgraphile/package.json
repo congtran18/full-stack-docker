@@ -31,6 +31,7 @@
     "@types/socketcluster-client": "^15.1.5",
     "bull": "^3.28.1",
     "dotenv": "^10.0.0",
+    "ioredis": "^5.2.4",
     "pg": "^8.7.1",
     "postgraphile": "^4.12.3",
     "reflect-metadata": "^0.1.13",

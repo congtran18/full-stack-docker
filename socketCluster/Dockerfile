@@ -1,4 +1,4 @@
-FROM node:12.15.0-slim
+FROM node:14.20.0
 
 LABEL maintainer="Jonathan Gros-Dubois"
 LABEL version="16.0.1"

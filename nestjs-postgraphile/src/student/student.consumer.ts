@@ -12,7 +12,7 @@ import { Student } from "./entities/student.entity";
 import * as SC from "socketcluster-client";
 import { Logger } from "@nestjs/common";
 
-let socket = SC.create({
+const socket = SC.create({
   hostname: "socket",
   port: 8002,
 });
@@ -46,9 +46,10 @@ export class StudentConsumer {
     //   age: age,
     // };
 
-    let d1 = [];
+    const d1 = [];
     // return await this.studentRepository.save(createStudentInput);
     job.data.map((val) => {
+      console.log("val", val)
       const data = this.studentRepository.save(val);
       return data
         .then((val) => console.log(val))

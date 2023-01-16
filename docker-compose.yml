@@ -7,8 +7,8 @@ services:
       context: ./backend-graphql-api-service
       # Only build development stage from Dockerfile
       target: development
-      args:
-        - IMAGE_VERSION=14
+      # args:
+      #   - IMAGE_VERSION=14
     # Mount our host dir to the docker container
     # Mount api directory (./api) to (:) docker container (/mohankomas/src/app)
     # Reflect File changes from host to container
@@ -22,7 +22,9 @@ services:
       - postgres
       - redis
     environment:
-      DATABASE_URL: postgres://postgres:javascript@postgres:5432/student
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: javascript
+      POSTGRES_DB: student
       NODE_ENV: development
       PORT: 8000
       REDIS_URL: redis://localhost:6379
@@ -70,7 +72,7 @@ services:
       - postgres
       - redis
     environment:
-      DATABASE_URL: postgres://postgres:javascript@postgres:5432/student
+      DATABASE_URL: postgres://postgres:javascript@localhost:5432/student
       NODE_ENV: development
       PORT: 5000
       REDIS_URL: redis://localhost:6379
@@ -92,7 +94,7 @@ services:
       - backend-bulljs
       - nestjs-postgraphile
   postgres:
-    image: postgres:10.4
+    image: postgres:13.9
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: javascript

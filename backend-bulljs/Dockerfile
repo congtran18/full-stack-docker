@@ -1,6 +1,6 @@
 # Specify Node Version and Image
 # Name Image development (can be anything)
-FROM node:14 AS development
+FROM node:14.20.0 AS development
 
 # Specify Working directory inside container
 WORKDIR /mohank/src/app
@@ -19,7 +19,7 @@ EXPOSE 4001
 ## PRODUCTION ##
 ################
 # Build another image named production
-FROM node:14 AS production
+FROM node:14.20.0 AS production
 
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}

@@ -12,7 +12,11 @@ import { StudentModule } from "./student/student.module";
     }),
     TypeOrmModule.forRoot({
       type: "postgres",
-      url: process.env.DATABASE_URL,
+      host: "postgres",
+      port: 5432,
+      username: "postgres",
+      password: "javascript",
+      database: "student",
       autoLoadEntities: true,
       synchronize: true,
     }),
